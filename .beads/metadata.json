@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "alemazung",
+  "project_id": "a0f22731-a7d6-44e6-9632-36e126469b69"
+}
