@@ -28,7 +28,7 @@ if (pagesWithImages.length === 0) {
 
 const count = pagesWithImages.length;
 const showExtraMd = count % 2 === 1;
-const showExtraLg = count % 3 !== 0;
+const remainingLgColumns = (3 - (count % 3)) % 3;
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -68,13 +68,14 @@ const showExtraLg = count % 3 !== 0;
   })}
   <div class:list={[
     "hidden group relative aspect-[4/3] overflow-hidden",
-    showExtraMd && "md:block",
-    showExtraLg && "lg:block"
+    showExtraMd && "md:max-lg:block",
+    remainingLgColumns > 0 && "lg:block",
+    remainingLgColumns === 2 && "lg:col-span-2 lg:aspect-auto"
   ]}>
     <img
       src="/images/rosenstein_image.jpg"
       alt="Rosenstein"
-      class="w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
   </div>
